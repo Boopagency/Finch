@@ -46,6 +46,20 @@ export async function createSharedSpace(): Promise<Result> {
   return error ? { ok: false, message: "Não consegui criar o espaço." } : { ok: true, message: "Espaço Nós criado." };
 }
 
+const passwordSchema = z.object({
+  password: z.string().min(8, "A senha precisa de pelo menos 8 caracteres.").max(72),
+});
+
+/** Troca a própria senha (quem entrou com senha temporária troca aqui). */
+export async function updatePassword(_prev: Result | null, form: FormData): Promise<Result> {
+  await requireViewer();
+  const parsed = passwordSchema.safeParse(Object.fromEntries(form));
+  if (!parsed.success) return { ok: false, message: parsed.error.issues[0]?.message ?? "Confira a senha." };
+  const supabase = await createClient();
+  const { error } = await supabase.auth.updateUser({ password: parsed.data.password });
+  return error ? { ok: false, message: "Não consegui trocar a senha." } : { ok: true, message: "Senha trocada." };
+}
+
 const inviteSchema = z.object({
   workspace_id: z.uuid(),
   email: z.email("E-mail inválido.").transform((e) => e.trim().toLowerCase()),

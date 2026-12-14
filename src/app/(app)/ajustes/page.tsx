@@ -3,7 +3,7 @@ import { createClient, requireViewer } from "@/lib/supabase/server";
 import { isFuture } from "@/lib/time";
 import { CoupleSection } from "./couple-section";
 import { LogoutButton } from "./logout-button";
-import { ProfileForm, QuietForm } from "./forms";
+import { PasswordForm, ProfileForm, QuietForm } from "./forms";
 import { getFaces } from "@/features/core/server/faces";
 import { headers } from "next/headers";
 import { ClaudeSection } from "./claude-section";
@@ -67,6 +67,7 @@ export default async function SettingsPage() {
       <Section id="perfil" title="Você">
         <AvatarEditor name={viewer.name} url={faces.me.url} spaceId={faces.avatarSpace} />
         <ProfileForm name={viewer.name} tz={viewer.tz} />
+        <PasswordForm />
       </Section>
       <Section id="lembretes" title="Lembretes">
         <PushManager devices={devices ?? []} />

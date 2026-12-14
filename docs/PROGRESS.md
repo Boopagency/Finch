@@ -9,7 +9,7 @@ _Atualizado em 2026-11-27. Status: `implementado` · `testado (unidade/banco/E2E
 
 | Módulo | Status | Testes |
 |---|---|---|
-| Fundação: login e-mail+senha, convite, espaços pessoal/Nós, RLS, perfil, ajustes | implementado; login e push **validados no iPhone do Jabez** | SQL (RLS) + E2E |
+| Fundação: login e-mail+senha, convite, troca da própria senha, espaços pessoal/Nós, RLS, perfil, ajustes | implementado; login e push **validados no iPhone do Jabez**; troca de senha ainda não exercitada no navegador | SQL (RLS) + E2E |
 | PWA: manifest, ícones, SW (offline, push, deep link, atualização) | implementado; instalação validada no iPhone | E2E (corrigido bug de recarregar na 1ª instalação) |
 | Notificações: fila, cron 1 min, silêncio, retry, relevância, planejador | implementado; push validado no iPhone (0,5 s / 1,2 s) | unidade + SQL |
 | Água: 1 toque, desfazer, meta ≤ 5 L, histórico, lembretes que param na meta | testado | unidade + SQL + E2E |
@@ -97,6 +97,7 @@ Lote de 26/11 (Playwright local): voltar a uma tela já vista caiu de ~810 ms pa
 - Assistente: validado só com API falsa (sem custo). Com a chave real, testar no iPhone; leitura de comprovante por foto e relatório semanal automático ainda não.
 - Artes das figurinhas usam ícones Lucide (licença ISC) em composição própria; podem ganhar ilustrações exclusivas depois.
 - `npm audit` com avisos em dependências de desenvolvimento.
+- Conta avulsa (sem Nós) nasce pelo painel do Supabase com senha temporária; não há convite sem espaço nem "esqueci a senha" (D-004 mantém cadastro público desligado).
 
 ## Próximos passos sugeridos
 1. Jabez roda o [roteiro no iPhone](TESTES_IPHONE.md) e convida a Duda.

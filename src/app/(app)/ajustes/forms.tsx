@@ -3,7 +3,7 @@
 import { useActionState } from "react";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
-import { updateProfile, updateQuietHours } from "@/features/core/server/actions";
+import { updatePassword, updateProfile, updateQuietHours } from "@/features/core/server/actions";
 
 function Status({ state }: { state: { ok: boolean; message: string } | null }) {
   if (!state) return null;
@@ -40,6 +40,29 @@ export function QuietForm({ start, end }: { start: string; end: string }) {
       <Status state={state} />
       <Button type="submit" variant="secondary" disabled={pending} className="self-start">
         Salvar horário
+      </Button>
+    </form>
+  );
+}
+
+export function PasswordForm() {
+  const [state, action, pending] = useActionState(updatePassword, null);
+  return (
+    <form action={action} className="flex flex-col gap-3 border-t border-line pt-4">
+      <Field
+        id="password"
+        name="password"
+        type="password"
+        label="Nova senha"
+        autoComplete="new-password"
+        minLength={8}
+        maxLength={72}
+        hint="Pelo menos 8 caracteres."
+        required
+      />
+      <Status state={state} />
+      <Button type="submit" variant="secondary" disabled={pending} className="self-start">
+        Trocar senha
       </Button>
     </form>
   );
