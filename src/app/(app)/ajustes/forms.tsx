@@ -3,7 +3,7 @@
 import { useActionState } from "react";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
-import { updateProfile, updateQuietHours } from "@/features/core/server/actions";
+import { createUserAccount, updatePassword, updateProfile, updateQuietHours } from "@/features/core/server/actions";
 
 function Status({ state }: { state: { ok: boolean; message: string } | null }) {
   if (!state) return null;
@@ -40,6 +40,57 @@ export function QuietForm({ start, end }: { start: string; end: string }) {
       <Status state={state} />
       <Button type="submit" variant="secondary" disabled={pending} className="self-start">
         Salvar horário
+      </Button>
+    </form>
+  );
+}
+
+export function PasswordForm() {
+  const [state, action, pending] = useActionState(updatePassword, null);
+  return (
+    <form action={action} className="flex flex-col gap-3 border-t border-line pt-4">
+      <Field
+        id="password"
+        name="password"
+        type="password"
+        label="Nova senha"
+        autoComplete="new-password"
+        minLength={8}
+        maxLength={72}
+        hint="Pelo menos 8 caracteres."
+        required
+      />
+      <Status state={state} />
+      <Button type="submit" variant="secondary" disabled={pending} className="self-start">
+        Trocar senha
+      </Button>
+    </form>
+  );
+}
+
+export function NewUserForm() {
+  const [state, action, pending] = useActionState(createUserAccount, null);
+  return (
+    <form action={action} className="flex flex-col gap-3">
+      <p className="text-[15px] text-ink-2">
+        Crie a conta de alguém com e-mail e senha. Ela entra direto, com o espaço Pessoal dela — sem nenhum vínculo com
+        você ou com a Duda, a não ser que você a convide para o Nós.
+      </p>
+      <Field id="new_name" name="name" label="Nome (opcional)" maxLength={60} autoComplete="off" />
+      <Field id="new_email" name="email" type="email" label="E-mail" autoComplete="off" required />
+      <Field
+        id="new_password"
+        name="password"
+        label="Senha"
+        autoComplete="off"
+        minLength={8}
+        maxLength={72}
+        hint="Pelo menos 8 caracteres. Anote: você vai passar essa senha para ela."
+        required
+      />
+      <Status state={state} />
+      <Button type="submit" variant="coral" disabled={pending} className="self-start">
+        Criar conta
       </Button>
     </form>
   );

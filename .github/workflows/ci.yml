@@ -16,9 +16,10 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm run lint
+      # build antes do typecheck: o Next gera PageProps/LayoutProps em .next/types
+      - run: npm run build
       - run: npm run typecheck
       - run: npm test
-      - run: npm run build
 
   database:
     runs-on: ubuntu-latest
@@ -27,5 +28,6 @@ jobs:
       - name: Postgres local + migrations + testes de RLS
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq postgresql >/dev/null
-          sudo chmod -R a+rx "$GITHUB_WORKSPACE"
-          sudo -u postgres env PGBIN=$(ls -d /usr/lib/postgresql/*/bin | tail -1) bash scripts/test-db.sh
+          # como root: o script já chama initdb via runuser (initdb recusa root) e
+          # assim o psql lê os .sql do workspace, que postgres não consegue atravessar
+          sudo env PGBIN=$(ls -d /usr/lib/postgresql/*/bin | tail -1) bash scripts/test-db.sh

@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { serverEnv } from "@/lib/env";
-import { createClient, requireViewer } from "@/lib/supabase/server";
+import { createClient, createServiceClient, requireViewer } from "@/lib/supabase/server";
 import { hashInviteToken, newInviteToken } from "../invite-token";
 
 type Result = { ok: boolean; message: string; link?: string };
@@ -44,6 +44,54 @@ export async function createSharedSpace(): Promise<Result> {
   const { error } = await supabase.rpc("create_shared_workspace", { p_name: "Nós" });
   revalidatePath("/", "layout");
   return error ? { ok: false, message: "Não consegui criar o espaço." } : { ok: true, message: "Espaço Nós criado." };
+}
+
+const passwordSchema = z.object({
+  password: z.string().min(8, "A senha precisa de pelo menos 8 caracteres.").max(72),
+});
+
+/** Troca a própria senha (quem entrou com senha temporária troca aqui). */
+export async function updatePassword(_prev: Result | null, form: FormData): Promise<Result> {
+  await requireViewer();
+  const parsed = passwordSchema.safeParse(Object.fromEntries(form));
+  if (!parsed.success) return { ok: false, message: parsed.error.issues[0]?.message ?? "Confira a senha." };
+  const supabase = await createClient();
+  const { error } = await supabase.auth.updateUser({ password: parsed.data.password });
+  return error ? { ok: false, message: "Não consegui trocar a senha." } : { ok: true, message: "Senha trocada." };
+}
+
+const newUserSchema = z.object({
+  email: z.email("E-mail inválido.").transform((e) => e.trim().toLowerCase()),
+  password: z.string().min(8, "A senha precisa de pelo menos 8 caracteres.").max(72),
+  name: z.string().trim().max(60).optional(),
+});
+
+/**
+ * Cria a conta de outra pessoa com e-mail e senha (sem convite e sem vínculo:
+ * o gatilho do banco dá a ela perfil, configurações e espaço pessoal próprios).
+ * Só quem está em ADMIN_EMAILS pode; usa service role, então a checagem vem antes.
+ */
+export async function createUserAccount(_prev: Result | null, form: FormData): Promise<Result> {
+  const viewer = await requireViewer();
+  if (!serverEnv.isAdmin(viewer.email)) return { ok: false, message: "Você não pode criar contas." };
+  const parsed = newUserSchema.safeParse(Object.fromEntries(form));
+  if (!parsed.success) return { ok: false, message: parsed.error.issues[0]?.message ?? "Confira os dados." };
+  const { email, password, name } = parsed.data;
+
+  const admin = createServiceClient();
+  const { error } = await admin.auth.admin.createUser({
+    email,
+    password,
+    email_confirm: true,
+    user_metadata: name ? { display_name: name } : {},
+  });
+  if (error) {
+    return {
+      ok: false,
+      message: error.code === "email_exists" ? "Esse e-mail já tem conta no Finch." : "Não consegui criar a conta.",
+    };
+  }
+  return { ok: true, message: `Conta criada para ${email}. Passe o e-mail e a senha: ela já entra.` };
 }
 
 const inviteSchema = z.object({

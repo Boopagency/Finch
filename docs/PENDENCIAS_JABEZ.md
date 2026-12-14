@@ -1,6 +1,6 @@
 # O que depende de você
 
-_Atualizado em 26/11/2026. Em ordem de prioridade. Tudo o que não está aqui eu consigo fazer sozinho._
+_Atualizado em 14/12/2026. Em ordem de prioridade. Tudo o que não está aqui eu consigo fazer sozinho._
 
 ## 1. Testar no iPhone (30 min)
 Siga o [roteiro de testes no iPhone](TESTES_IPHONE.md). Me conte o que falhou ou ficou estranho (print ajuda).
@@ -16,6 +16,13 @@ Siga o [roteiro de testes no iPhone](TESTES_IPHONE.md). Me conte o que falhou ou
 2. **Gerar convite** com o e-mail dela → mande o link pelo WhatsApp.
 3. Ela abre no **Safari**, cria a senha (ou usa a que você criou para ela no painel), adiciona à Tela de Início, entra e ativa os lembretes em Ajustes.
 4. Os dois em **Finanças → Contas → Renda de referência** (só se quiserem dividir despesas proporcionalmente; o número é a única coisa compartilhada).
+
+## 2b. Criar conta para outra pessoa (1 min por pessoa)
+Antes, uma vez só: na Vercel → Settings → Environment Variables, crie `ADMIN_EMAILS` com o seu e-mail (vários separados por vírgula) e faça Redeploy. Sem isso a seção não aparece para ninguém — é ela que diz quem pode criar contas.
+
+Depois: **Ajustes → Criar conta para alguém** → nome (opcional), e-mail e senha → **Criar conta**. Passe o e-mail e a senha para a pessoa; ela entra direto. Quem quiser trocar a senha vai em **Ajustes → Você → Nova senha**.
+
+A conta nasce sem vínculo: espaço Pessoal próprio e a RLS isolando tudo — vocês não veem nada dela e ela não vê nada de vocês (nem o nome). Só entra no Nós se você convidar pelo item 2.
 
 ## 3. Cadastrar suas contas e cartões (10 min)
 **Vida → Finanças → Contas e cartões**. Para cartão: limite, dia de fechamento e vencimento. Contas pessoais ficam só suas; marque "Do casal" só no que for conjunto.

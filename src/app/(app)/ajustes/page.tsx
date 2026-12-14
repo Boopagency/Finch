@@ -1,9 +1,10 @@
 import { PageHeader } from "@/components/ui/page-header";
+import { serverEnv } from "@/lib/env";
 import { createClient, requireViewer } from "@/lib/supabase/server";
 import { isFuture } from "@/lib/time";
 import { CoupleSection } from "./couple-section";
 import { LogoutButton } from "./logout-button";
-import { ProfileForm, QuietForm } from "./forms";
+import { NewUserForm, PasswordForm, ProfileForm, QuietForm } from "./forms";
 import { getFaces } from "@/features/core/server/faces";
 import { headers } from "next/headers";
 import { ClaudeSection } from "./claude-section";
@@ -67,6 +68,7 @@ export default async function SettingsPage() {
       <Section id="perfil" title="Você">
         <AvatarEditor name={viewer.name} url={faces.me.url} spaceId={faces.avatarSpace} />
         <ProfileForm name={viewer.name} tz={viewer.tz} />
+        <PasswordForm />
       </Section>
       <Section id="lembretes" title="Lembretes">
         <PushManager devices={devices ?? []} />
@@ -80,6 +82,11 @@ export default async function SettingsPage() {
         {faces.sharedId && <CoverEditor url={faces.cover} spaceId={faces.sharedId} />}
         <CoupleSection space={space ?? null} />
       </Section>
+      {serverEnv.isAdmin(viewer.email) && (
+        <Section id="contas" title="Criar conta para alguém">
+          <NewUserForm />
+        </Section>
+      )}
       {!mcpOff && (
         <Section id="claude" title="Claude">
           <ClaudeSection url={`${appUrl}/api/mcp`} grants={grants ?? []} />

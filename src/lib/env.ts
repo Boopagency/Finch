@@ -17,4 +17,11 @@ export const serverEnv = {
   vapidSubject: () => required("VAPID_SUBJECT", process.env.VAPID_SUBJECT),
   cronSecret: () => required("CRON_SECRET", process.env.CRON_SECRET),
   appUrl: () => process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000",
+  /** Quem pode criar conta para outra pessoa (lista de e-mails, separada por vírgula). Vazio = ninguém. */
+  isAdmin: (email: string) =>
+    (process.env.ADMIN_EMAILS ?? "")
+      .split(",")
+      .map((e) => e.trim().toLowerCase())
+      .filter(Boolean)
+      .includes(email.trim().toLowerCase()),
 };
