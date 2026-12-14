@@ -17,14 +17,12 @@ Siga o [roteiro de testes no iPhone](TESTES_IPHONE.md). Me conte o que falhou ou
 3. Ela abre no **Safari**, cria a senha (ou usa a que você criou para ela no painel), adiciona à Tela de Início, entra e ativa os lembretes em Ajustes.
 4. Os dois em **Finanças → Contas → Renda de referência** (só se quiserem dividir despesas proporcionalmente; o número é a única coisa compartilhada).
 
-## 2b. Criar conta para mais alguém, sem vínculo com vocês (2 min por pessoa)
-No painel do Supabase: **Authentication → Users → Add user**.
-1. E-mail da pessoa + uma senha temporária; marque **Auto Confirm User** (senão ela não entra).
-2. Em **User Metadata**, opcional: `display_name` com o nome dela (sem isso, o nome vira o começo do e-mail).
-3. Mande o endereço do Finch e a senha temporária. Ela entra e vai em **Ajustes → Você → Nova senha** para trocar.
-4. Não convide essa pessoa para o Nós: sem espaço compartilhado, a RLS isola tudo — vocês não veem nada dela e ela não vê nada de vocês (nem o nome).
+## 2b. Criar conta para outra pessoa (1 min por pessoa)
+Antes, uma vez só: na Vercel → Settings → Environment Variables, crie `ADMIN_EMAILS` com o seu e-mail (vários separados por vírgula) e faça Redeploy. Sem isso a seção não aparece para ninguém — é ela que diz quem pode criar contas.
 
-Não mexa em "Allow new users to sign up" (item 5): criar pelo painel funciona com o cadastro público desligado.
+Depois: **Ajustes → Criar conta para alguém** → nome (opcional), e-mail e senha → **Criar conta**. Passe o e-mail e a senha para a pessoa; ela entra direto. Quem quiser trocar a senha vai em **Ajustes → Você → Nova senha**.
+
+A conta nasce sem vínculo: espaço Pessoal próprio e a RLS isolando tudo — vocês não veem nada dela e ela não vê nada de vocês (nem o nome). Só entra no Nós se você convidar pelo item 2.
 
 ## 3. Cadastrar suas contas e cartões (10 min)
 **Vida → Finanças → Contas e cartões**. Para cartão: limite, dia de fechamento e vencimento. Contas pessoais ficam só suas; marque "Do casal" só no que for conjunto.

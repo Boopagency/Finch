@@ -8,7 +8,7 @@ Formato: contexto → decisão → alternativas. `PENDENTE` = aguarda o Jabez.
 
 **D-003 Service Worker escrito à mão** em vez de plugin (Serwist/next-pwa). O SW precisa de pouco (precache, fallback, push, click) e queremos controle do ciclo de atualização.
 
-**D-004 Login por e-mail + senha** (revisado em 25/11). Link mágico não serve (no iOS abre no Safari, com armazenamento separado do app instalado). Código por e-mail também foi descartado: o e-mail embutido do Supabase só entrega para membros da organização e ~2/hora, o que exigiria um SMTP externo (5º serviço). Senha funciona com o app Senhas/Face ID do iPhone. Convite = link com token; quem abre cria a própria senha. Cadastro público desligado; contas só nascem por convite (service role no servidor). Alternativa futura: passkeys.
+**D-004 Login por e-mail + senha** (revisado em 25/11). Link mágico não serve (no iOS abre no Safari, com armazenamento separado do app instalado). Código por e-mail também foi descartado: o e-mail embutido do Supabase só entrega para membros da organização e ~2/hora, o que exigiria um SMTP externo (5º serviço). Senha funciona com o app Senhas/Face ID do iPhone. Convite = link com token; quem abre cria a própria senha. Cadastro público desligado; contas só nascem no servidor com service role: por convite, ou criadas em Ajustes por quem está em `ADMIN_EMAILS` com e-mail e senha (revisado em 14/12 — conta sem vínculo nenhum, útil para quem não é do casal; a pessoa troca a senha em Ajustes). Alternativa futura: passkeys.
 
 **D-005 Razão de partidas (ledger) no financeiro.** Torna transferência, fatura e estorno casos naturais (soma zero) e saldos auditáveis. Alternativa: tabela única de transações com flags; rejeitada por gerar exceções em cada regra.
 
